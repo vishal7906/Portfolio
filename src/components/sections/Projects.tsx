@@ -2,6 +2,7 @@ import { useState } from "react";
 import SectionHeader from "./SectionHeader";
 import { motion } from "motion/react";
 import { useMediaQuery } from "react-responsive";
+import { Link } from "react-router-dom";
 
 export default function Projects() {
   return (
@@ -25,7 +26,7 @@ function Item({ i }: { i: (typeof data)[0] }) {
   const isTabletOrMobile = useMediaQuery({ query: "(max-width: 1024px)" });
 
   return (
-    <motion.a
+    <MotionLink
       initial={{ y: 30, opacity: 0 }}
       whileInView={{ y: 0, opacity: 1 }}
       exit={{ y: -30, opacity: 0 }}
@@ -34,9 +35,9 @@ function Item({ i }: { i: (typeof data)[0] }) {
         stiffness: 100,
       }}
       viewport={{ once: false, amount: 0.1 }}
-      href={i.link || undefined}
-      target="_blank"
-      rel="noreferrer"
+      {...(i.to
+        ? { to: i.to }
+        : { to: "#", onClick: (e: React.MouseEvent) => { e.preventDefault(); if (i.link) window.open(i.link, "_blank", "noopener"); } })}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       key={i.name}
@@ -113,11 +114,13 @@ function Item({ i }: { i: (typeof data)[0] }) {
           />
         </div>
       </div>
-    </motion.a>
+    </MotionLink>
   );
 }
 
-const data = [
+const MotionLink = motion.create(Link);
+
+const data: { name: string; image: string; link: string; to?: string }[] = [
   {
     name: "Yourgpt Website",
     image: "/work/ygpt.png",
@@ -132,10 +135,18 @@ const data = [
     name: "YourGPT Mobile App",
     image: "/work/yourgpt-mobile.png",
     link: "https://apps.apple.com/app/your-ai-chatbot/id6499470819",
+    to: "/apps/YourGPT",
   },
   {
     name: "Oddlert",
     image: "/work/oddlert.png",
     link: "https://drive.google.com/file/d/1K7HIh9957BOcioqBsOLZf9A0DT4UPX-S/view?usp=drive_link",
+    to: "/apps/Oddlert",
+  },
+  {
+    name: "Keeper",
+    image: "/work/Keeper.png",
+    link: "",
+    to: "/apps/Keeper",
   },
 ];

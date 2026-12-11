@@ -208,3 +208,11 @@ body {
   mask-size: 100% auto;
   mask-position: center;
 }
+/* Shared footer links on /apps/* pages */
+.footer-link {
+  color: var(--app-muted);
+  transition: color 0.2s ease;
+}
+.footer-link:hover {
+  color: var(--app-accent);
+}
