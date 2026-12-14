@@ -152,7 +152,7 @@ export default function AppLanding({ app, children }: { app: AppData; children?:
           <h2 className="text-3xl font-bold md:text-4xl">Want something like {app.name}?</h2>
           <p className="mx-auto mt-3 max-w-lg opacity-80">I build polished cross-platform mobile apps end to end. Let's talk.</p>
           <a
-            href="mailto:viratrmr@gmail.com"
+            href="mailto:sanwalvishal790@gmail.com"
             className="mt-7 inline-block rounded-full px-7 py-3 text-sm font-semibold"
             style={{ backgroundColor: "var(--app-on-accent)", color: "var(--app-accent)" }}
           >

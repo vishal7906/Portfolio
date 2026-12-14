@@ -4,6 +4,13 @@ import { APPS } from "../../data/apps";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 
+/** Whether a #RRGGBB colour is dark, by its relative luminance. */
+function isDark(hex: string) {
+  const n = parseInt(hex.slice(1, 7), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 128;
+}
+
 /** Shared header + footer for every /apps/* page. Theme variables come from the active app. */
 export default function AppsLayout() {
   const { pathname, hash } = useLocation();
@@ -35,15 +42,23 @@ export default function AppsLayout() {
     "--app-border": t.border,
     "--app-accent": t.accent,
     "--app-on-accent": t.onAccent,
+    // The selected chip in the header's app switcher: white on a light page,
+    // a lifted tone of the page on a dark one.
+    "--app-chip": isDark(t.bg) ? `color-mix(in srgb, ${t.fg} 14%, ${t.bg})` : "#FFFFFF",
   } as React.CSSProperties;
 
   return (
-    <div className="apps-root min-h-screen" style={{ ...vars, backgroundColor: t.bg, color: t.fg }}>
+    // --apps-header-h is SiteHeader's height, so a page's hero can run up
+    // behind the floating header (margin-top: -var, padding-top: +var).
+    <div
+      className="apps-root min-h-screen [--apps-header-h:70px] md:[--apps-header-h:74px]"
+      style={{ ...vars, backgroundColor: t.bg, color: t.fg }}
+    >
       <SiteHeader />
       <main>
         <Outlet />
       </main>
-      <SiteFooter />
+      {app.ownFooter ? null : <SiteFooter />}
     </div>
   );
 }

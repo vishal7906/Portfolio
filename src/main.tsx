@@ -5,7 +5,7 @@ import App from './App.tsx'
 import AppsLayout from './components/apps/AppsLayout.tsx'
 import YourGPT from './pages/apps/YourGPT.tsx'
 import Oddlert from './pages/apps/Oddlert.tsx'
-import WarrantyApp from './pages/apps/WarrantyApp.tsx'
+import KeepSlip from './pages/apps/KeepSlip.tsx'
 import "./global.css"
 
 createRoot(document.getElementById('root')!).render(
@@ -17,7 +17,7 @@ createRoot(document.getElementById('root')!).render(
           <Route index element={<Navigate to="/apps/YourGPT" replace />} />
           <Route path="YourGPT" element={<YourGPT />} />
           <Route path="Oddlert" element={<Oddlert />} />
-          <Route path="Keeper" element={<WarrantyApp />} />
+          <Route path="KeepSlip" element={<KeepSlip />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

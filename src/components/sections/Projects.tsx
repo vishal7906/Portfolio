@@ -2,7 +2,7 @@ import { useState } from "react";
 import SectionHeader from "./SectionHeader";
 import { motion } from "motion/react";
 import { useMediaQuery } from "react-responsive";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 export default function Projects() {
   return (
@@ -24,9 +24,26 @@ export default function Projects() {
 function Item({ i }: { i: (typeof data)[0] }) {
   const [hover, setHover] = useState(false);
   const isTabletOrMobile = useMediaQuery({ query: "(max-width: 1024px)" });
+  const navigate = useNavigate();
+
+  // A plain motion.a, not motion.create(Link): Link hands its <a> a new ref
+  // on every render, so each hover re-render made Motion unmount and reset
+  // the card, and its in-view reveal got stuck hidden. App pages are
+  // navigated to in-app; everything else opens in a new tab as before.
+  const linkProps = i.to
+    ? {
+        href: i.to,
+        onClick: (e: React.MouseEvent<HTMLAnchorElement>) => {
+          // Let modified and middle clicks open a new tab as usual.
+          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          navigate(i.to!);
+        },
+      }
+    : { href: i.link || undefined, target: "_blank", rel: "noreferrer" };
 
   return (
-    <MotionLink
+    <motion.a
       initial={{ y: 30, opacity: 0 }}
       whileInView={{ y: 0, opacity: 1 }}
       exit={{ y: -30, opacity: 0 }}
@@ -35,12 +52,9 @@ function Item({ i }: { i: (typeof data)[0] }) {
         stiffness: 100,
       }}
       viewport={{ once: false, amount: 0.1 }}
-      {...(i.to
-        ? { to: i.to }
-        : { to: "#", onClick: (e: React.MouseEvent) => { e.preventDefault(); if (i.link) window.open(i.link, "_blank", "noopener"); } })}
+      {...linkProps}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
-      key={i.name}
     >
       <div className="w-full h-full relative overflow-hidden flex group rounded-2xl md:rounded-3xl">
         <div className="absolute top-1.5 left-0.5 lg:left-1 flex gap-2 items-center z-10 justify-between w-[98%] pl-1">
@@ -114,13 +128,29 @@ function Item({ i }: { i: (typeof data)[0] }) {
           />
         </div>
       </div>
-    </MotionLink>
+    </motion.a>
   );
 }
 
-const MotionLink = motion.create(Link);
-
 const data: { name: string; image: string; link: string; to?: string }[] = [
+  {
+    name: "YourGPT Mobile App",
+    image: "/work/yourgpt-mobile.png",
+    link: "https://apps.apple.com/app/your-ai-chatbot/id6499470819",
+    to: "/apps/YourGPT",
+  },
+  {
+    name: "KeepSlip",
+    image: "/work/KeepSlip.png",
+    link: "",
+    to: "/apps/KeepSlip",
+  },
+  {
+    name: "Oddlert",
+    image: "/work/oddlert.png",
+    link: "https://drive.google.com/file/d/1K7HIh9957BOcioqBsOLZf9A0DT4UPX-S/view?usp=drive_link",
+    to: "/apps/Oddlert",
+  },
   {
     name: "Yourgpt Website",
     image: "/work/ygpt.png",
@@ -130,23 +160,5 @@ const data: { name: string; image: string; link: string; to?: string }[] = [
     name: "Chatbot Dashboard",
     image: "/work/cb-dashboard.png",
     link: "https://chatbot.yourgpt.ai",
-  },
-  {
-    name: "YourGPT Mobile App",
-    image: "/work/yourgpt-mobile.png",
-    link: "https://apps.apple.com/app/your-ai-chatbot/id6499470819",
-    to: "/apps/YourGPT",
-  },
-  {
-    name: "Oddlert",
-    image: "/work/oddlert.png",
-    link: "https://drive.google.com/file/d/1K7HIh9957BOcioqBsOLZf9A0DT4UPX-S/view?usp=drive_link",
-    to: "/apps/Oddlert",
-  },
-  {
-    name: "Keeper",
-    image: "/work/Keeper.png",
-    link: "",
-    to: "/apps/Keeper",
   },
 ];

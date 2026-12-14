@@ -37,7 +37,7 @@ export default function Footer() {
       <div className="w-full border-t border-black/20 mt-5 pt-5 text-center">
         <div className="flex justify-between items-center gap-2">
           <a
-            href={"mailto:gourav98055@gmail.com"}
+            href={"mailto:sanwalvishal790@gmail.com"}
             className="font-semibold tracking-wider"
           >
             Let's connect
@@ -71,7 +71,7 @@ const SM = [
 
   {
     name: "Email",
-    link: "mailto:viratrmr@gmail.com",
+    link: "mailto:sanwalvishal790@gmail.com",
   },
   {
     name: "Github",

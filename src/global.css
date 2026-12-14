@@ -4,6 +4,24 @@
   --font-nohemi: "Nohemi", Inter, system-ui, Avenir, Helvetica, Arial,
     sans-serif;
   --font-inter: "Inter", system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --font-geist: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+  --font-geist-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* KeepSlip: the app's own light palette (Warranty-app/src/design/palette.ts).
+     Greys are the ink laid over white; blue marks action and state only. */
+  --color-ks-ink: #1a1d26;
+  --color-ks-ink2: #676a72;
+  --color-ks-ink3: #8f9197;
+  --color-ks-well: #f4f4f6;
+  --color-ks-line: #e6e7ea;
+  --color-ks-track: #e2e3e6;
+  --color-ks-brand: #2b6ff3;
+  --color-ks-warn: #b45309;
+  --color-ks-warn-solid: #f08a24;
+  --color-ks-warn-fill: #fef1e4;
+  --color-ks-ok: #15803d;
+  --color-ks-ok-solid: #22a55a;
+  --color-ks-ok-fill: #e6f6ec;
 }
 
 @font-face {
@@ -208,6 +226,27 @@ body {
   mask-size: 100% auto;
   mask-position: center;
 }
+/* KeepSlip footer: the scanner's line of light passing down the wordmark,
+   then a pause before the next pass. */
+@keyframes ks-wordmark-beam {
+  0% {
+    transform: translateY(0);
+  }
+  60%,
+  100% {
+    transform: translateY(370px);
+  }
+}
+.ks-wordmark-beam {
+  animation: ks-wordmark-beam 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ks-wordmark-beam {
+    animation: none;
+    display: none;
+  }
+}
+
 /* Shared footer links on /apps/* pages */
 .footer-link {
   color: var(--app-muted);

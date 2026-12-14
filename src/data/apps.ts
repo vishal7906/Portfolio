@@ -1,4 +1,4 @@
-export type AppSlug = "YourGPT" | "Oddlert" | "Keeper";
+export type AppSlug = "YourGPT" | "Oddlert" | "KeepSlip";
 
 export interface AppTheme {
   bg: string;
@@ -26,13 +26,21 @@ export interface AppData {
   heroFit?: "cover" | "contain";
   theme: AppTheme;
   /** Primary + secondary calls to action. Only real, known links are used. */
-  ctas: { label: string; href: string; external?: boolean }[];
+  ctas: {
+    label: string;
+    href: string;
+    external?: boolean;
+    /** A file the browser saves in place, without leaving the page. */
+    download?: boolean;
+  }[];
   stats: { value: string; label: string }[];
   features: { title: string; body: string }[];
   steps: { title: string; body: string }[];
   stack: string[];
   /** Short "what I built" bullets, shown in the closing section. */
   built: string[];
+  /** The page renders its own footer, so the shared one is left out. */
+  ownFooter?: boolean;
 }
 
 export const APPS: AppData[] = [
@@ -131,6 +139,7 @@ export const APPS: AppData[] = [
     description:
       "Oddlert compares live odds across five major sportsbooks and pings you the second a line, price or player prop hits your target, so you act on the move instead of refreshing five apps.",
     icon: "/apps/oddlert/logo-mark.png",
+    iconBg: "#070A09",
     heroImage: "/apps/oddlert/preview.png",
     heroImageAlt: "Oddlert app screens",
     theme: {
@@ -205,83 +214,95 @@ export const APPS: AppData[] = [
     ],
   },
   {
-    slug: "Keeper",
-    path: "/apps/Keeper",
-    name: "Warranty Manager",
-    navLabel: "Warranty",
+    slug: "KeepSlip",
+    path: "/apps/KeepSlip",
+    name: "KeepSlip",
+    navLabel: "KeepSlip",
     eyebrow: "Receipts & warranties · iOS & Android",
-    tagline: "Never lose a receipt or forget a warranty again.",
+    tagline: "Keep every slip. Catch every deadline.",
     description:
-      "Point your camera at a receipt and the purchase fills itself in. Text is read on your device, you confirm the details, and Warranty Manager reminds you before coverage runs out.",
-    icon: "/apps/warranty/icon.png",
+      "Snap a receipt and KeepSlip fills in the purchase for you. It keeps every return window and warranty in order, and reminds you before one runs out.",
+    icon: "/apps/keepslip/icon.png",
     heroImage: "/apps/warranty/preview.png",
-    heroImageAlt: "Keeper app icon",
-    heroFit: "contain",
+    heroImageAlt: "KeepSlip app screens",
+    // The app's own light palette (Warranty-app/src/design/palette.ts).
     theme: {
-      bg: "#F4F7FE",
-      surface: "#FFFFFF",
-      fg: "#0B1530",
-      muted: "#5C6784",
-      border: "#DEE5F5",
+      bg: "#FFFFFF",
+      surface: "#F4F4F6",
+      fg: "#1A1D26",
+      muted: "#676A72",
+      border: "#E6E7EA",
       accent: "#2B6FF3",
       onAccent: "#FFFFFF",
     },
+    // The first CTA is the page's primary button, in the hero and the closing slip.
     ctas: [
+      {
+        label: "Download for Android",
+        // Drive's direct-download address for the APK (shared at
+        // drive.google.com/file/d/13KugZq7paN__ninIC9XOMXhjrBtXYMA6/view), so
+        // clicking starts the download instead of opening Drive. The file is
+        // over Drive's virus-scan size limit, which normally puts a warning
+        // page first; confirm=t skips it. To ship a new build, replace the
+        // file in Drive (Manage versions keeps this id) or change the id here.
+        href: "https://drive.usercontent.google.com/download?id=13KugZq7paN__ninIC9XOMXhjrBtXYMA6&export=download&confirm=t",
+        download: true,
+      },
       { label: "See how it works", href: "#how-it-works" },
-      { label: "Get in touch", href: "mailto:viratrmr@gmail.com" },
     ],
     stats: [
-      { value: "On-device", label: "Receipt text recognition" },
+      { value: "Seconds", label: "To read a receipt" },
       { value: "4", label: "Reminder milestones" },
-      { value: "10", label: "Default categories" },
+      { value: "Offline", label: "Add and edit without signal" },
     ],
     features: [
       {
         title: "Scan to add",
-        body: "Capture or upload a receipt. Product, brand, price, currency, date and seller are pulled out and pre-filled.",
+        body: "Snap or upload a receipt. The product, brand, price, date, seller and warranty are read off it and filled in for you to check.",
       },
       {
-        title: "Private by design",
-        body: "Apple Vision on iOS and ML Kit on Android read the image on the phone. Nothing is saved until you confirm.",
+        title: "Every deadline, in order",
+        body: "Return windows and warranties share one timeline, nearest first.",
       },
       {
-        title: "Expiry at a glance",
-        body: "Purchases are grouped as Expiring Soon, Upcoming, Active and Expired based on days remaining.",
+        title: "Reminders on your schedule",
+        body: "30, 7 and 1 day before a deadline and on the day, at the hour you choose.",
       },
       {
-        title: "Smart reminders",
-        body: "Get notified 30, 7 and 1 days before a warranty ends and on the day, at the hour you choose.",
+        title: "Claims, kept with the purchase",
+        body: "Log a repair, replacement, refund or service claim and follow it to the end.",
       },
       {
-        title: "Claims tracking",
-        body: "Log warranty claims against a purchase and keep every receipt attached in one place.",
+        title: "Works without signal",
+        body: "Changes made offline wait on the phone and sync in order once you are back.",
       },
       {
-        title: "Your data, locked down",
-        body: "Row-level security means you only ever see your own rows, and receipts sit in private storage. Delete your account anytime.",
+        title: "Private by default",
+        body: "Row-level security, a private storage bucket and links that expire after an hour.",
       },
     ],
     steps: [
-      { title: "Scan", body: "Snap a receipt, upload an image or enter the purchase manually." },
-      { title: "Confirm", body: "Review the fields the scanner guessed, fix anything and save." },
-      { title: "Relax", body: "Reminders arrive before each warranty ends, so you can claim in time." },
+      { title: "Scan", body: "Photograph a receipt or pick one from your files." },
+      { title: "Check", body: "Confirm the fields it filled in, fix anything, then save." },
+      { title: "Relax", body: "Reminders arrive before each return window and warranty ends." },
     ],
     stack: [
       "React Native",
+      "Expo SDK 57",
       "Expo Router",
       "TypeScript",
-      "Supabase (Postgres, Auth, Storage)",
-      "Native OCR module",
+      "Supabase",
       "TanStack Query",
       "Zustand",
       "Zod",
     ],
     built: [
-      "Custom Expo native module bridging Apple Vision and ML Kit",
-      "Pure-TypeScript extraction rules that turn OCR text into purchase fields",
-      "Supabase schema with row-level security, edge functions and hourly reminder cron",
-      "Light and dark themes with native bottom tabs",
+      "Cross-platform design system: one palette, type scale and set of motion curves",
+      "Receipt scanning through an edge function, with a native OCR module as the offline fallback",
+      "Offline-first sync engine with an on-device outbox",
+      "Hourly reminder service with Expo push and an in-app inbox",
     ],
+    ownFooter: true,
   },
 ];
 
@@ -290,5 +311,5 @@ export const APP_BY_SLUG = Object.fromEntries(APPS.map((a) => [a.slug, a])) as R
 export const SOCIAL_LINKS = [
   { name: "LinkedIn", href: "https://www.linkedin.com/in/vishal-sanwal/" },
   { name: "Github", href: "https://github.com/Vishal7906?tab=repositories" },
-  { name: "Email", href: "mailto:viratrmr@gmail.com" },
+  { name: "Email", href: "mailto:sanwalvishal790@gmail.com" },
 ];
