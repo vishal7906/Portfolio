@@ -69,7 +69,7 @@ export default function Hero({ end }: { end: boolean }) {
                       delayChildren: 0.1,
                     }}
                   >
-                    {splitText("< SOFTWARE", {
+                    {splitText("< MOBILE", {
                       visualDuration: 0.5,
                       ease: "easeInOut",
                     })}

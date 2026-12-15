@@ -13,7 +13,7 @@ export default function About() {
         <ScrollOpacityText
           type="word"
           className="leading-8 sm:leading-12 font-semibold"
-          text="Hey, I’m Vishal, a software developer with 2 years of experience. I craft sleek, high-performing interfaces and sprinkle in some UI/UX magic to make them shine. Beyond just looking good, I focus on engineering highly stable, scalable, and resilient products that stand the test of time. When I’m not coding, I’m either tweaking my portfolio (again), pushing pixels in Figma, or pretending I don’t have 37 open tabs. Let’s build something awesome!"
+          text="Hey, I’m Vishal, a React Native developer with 2+ years of experience building mobile apps for iOS and Android. I take an app from the first Figma frame to a shipped release, with Expo, TypeScript and native Swift or Kotlin when it needs to go deeper. I care as much about how an app feels as how it works: fluid animations, gestures that feel native, and interfaces designed around the people using them. When I’m not shipping apps, I’m pushing pixels in Figma, tweaking my portfolio (again), or pretending I don’t have 37 open tabs. Let’s build something awesome!"
         />
         {/* <div className={commClass}>
           Hey, I’m Vishal, a frontend developer with 2 years of experience,
