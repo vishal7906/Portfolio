@@ -28,9 +28,9 @@ export default function Closing({ app }: { app: AppData }) {
             }
             stub={
               <div className="flex items-center justify-between gap-6">
-                <div className="font-geist-mono text-[11px] uppercase leading-relaxed tracking-[0.08em] text-ks-ink3">
-                  <div>{app.name} · v1.0.0</div>
-                  <div>iOS &amp; Android</div>
+                <div className="text-[13px] leading-relaxed text-ks-ink2">
+                  <div className="font-medium text-ks-ink">{app.name} 1.0.0</div>
+                  <div>For iOS and Android</div>
                 </div>
                 <div aria-hidden className="flex h-8 items-stretch gap-px opacity-60">
                   {BARS.map((w, i) => (

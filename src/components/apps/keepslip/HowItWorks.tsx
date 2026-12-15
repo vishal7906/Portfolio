@@ -1,11 +1,19 @@
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "../../../utils";
 import { EASE_OUT } from "./data";
 import { CheckVisual, RemindVisual, ScanVisual } from "./mockups";
 import { Container, Reveal, SectionHeading } from "./ui";
 
-const STEPS = [
+export interface Step {
+  title: string;
+  body: string;
+  visual: ReactNode;
+  /** What the visual shows, for screen readers. */
+  caption: string;
+}
+
+const STEPS: Step[] = [
   {
     title: "Scan",
     body: "Take a photo of the receipt, or pick one from your photos or files. KeepSlip reads the product, price, seller, dates and warranty in a few seconds.",
@@ -30,6 +38,25 @@ const STEPS = [
 const STEP_MS = 6000;
 
 export default function HowItWorks() {
+  return <StepsSection title="Three steps." muted="Then you can forget about it." steps={STEPS} />;
+}
+
+/**
+ * Steps as tabs on the left and the active one's picture on the right. Each
+ * plays for a few seconds, its bar filling, then hands on to the next, while
+ * the panel is on screen. `dots` colours the panel's dot grid.
+ */
+export function StepsSection({
+  title,
+  muted,
+  steps: STEPS,
+  dots = "rgba(26,29,38,0.09)",
+}: {
+  title: string;
+  muted?: string;
+  steps: Step[];
+  dots?: string;
+}) {
   const [active, setActive] = useState(0);
   const [round, setRound] = useState(0);
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -55,7 +82,7 @@ export default function HowItWorks() {
   return (
     <section id="how-it-works" className="scroll-mt-24 py-16 md:py-24">
       <Container>
-        <SectionHeading index="01" eyebrow="How it works" title="Three steps." muted="Then you can forget about it." />
+        <SectionHeading title={title} muted={muted} />
 
         <div className="mt-14 grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <Reveal>
@@ -72,7 +99,7 @@ export default function HowItWorks() {
                     tabIndex={on ? 0 : -1}
                     onClick={() => select(i)}
                     onKeyDown={onKeyDown}
-                    className="group relative border-t border-ks-line py-6 text-left outline-none focus-visible:bg-ks-well/60"
+                    className="group relative cursor-pointer border-t border-ks-line py-6 text-left outline-none focus-visible:bg-ks-well/60"
                   >
                     {on ? (
                       <motion.span
@@ -91,11 +118,11 @@ export default function HowItWorks() {
                     <div className="flex gap-5">
                       <span
                         className={cn(
-                          "pt-[5px] font-geist-mono text-[12px] transition-colors duration-300",
+                          "pt-[4px] text-[14px] font-medium tabular-nums transition-colors duration-300",
                           on ? "text-ks-brand" : "text-ks-ink3",
                         )}
                       >
-                        0{i + 1}
+                        {i + 1}
                       </span>
                       <div>
                         <span
@@ -129,7 +156,7 @@ export default function HowItWorks() {
                 aria-hidden
                 className="absolute inset-0"
                 style={{
-                  backgroundImage: "radial-gradient(rgba(26,29,38,0.09) 1px, transparent 1px)",
+                  backgroundImage: `radial-gradient(${dots} 1px, transparent 1px)`,
                   backgroundSize: "18px 18px",
                   maskImage: "radial-gradient(ellipse 70% 70% at 50% 45%, black, transparent 80%)",
                   WebkitMaskImage: "radial-gradient(ellipse 70% 70% at 50% 45%, black, transparent 80%)",

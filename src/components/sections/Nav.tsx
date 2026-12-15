@@ -95,7 +95,7 @@ export default function Nav() {
       </style>
 
       <div className="px-4 md:px-44 max-w-[1440px] mx-auto !py-3 md:!py-5 z-[50] sticky top-0 left-0">
-        <div className="relative flex justify-between items-center px-4 py-3 rounded-full mt-2">
+        <div className="relative flex justify-between items-center px-3 sm:px-4 py-3 rounded-full mt-2">
           <div className="nav-glass-container"></div>
 
           <div className="flex gap-2 items-center relative z-10">
@@ -107,15 +107,15 @@ export default function Nav() {
             </div>
           </div>
 
-          <div className="flex gap-4 md:gap-5 md:uppercase items-center font-semibold tracking-wider md:tracking-widest relative z-10">
+          <div className="flex gap-2 min-[360px]:gap-3 sm:gap-4 md:gap-5 text-[13px] min-[360px]:text-[15px] sm:text-base md:uppercase items-center font-semibold tracking-wider md:tracking-widest relative z-10">
             {LINKS.map((i) => {
               if (i === "Resume") {
                 return (
                   <a
                     key={i}
                     target="_blank"
-                    href="/Vishal_Resume.pdf"
-                    download={"Vishal_Resume.pdf"}
+                    href="/Vishal-Sanwal-Resume.pdf"
+                    download={"Vishal-Sanwal-Resume.pdf"}
                   >
                     <StaggerText text={i} key={i} asLink={false} />
                   </a>
@@ -125,7 +125,21 @@ export default function Nav() {
               }
             })}
           </div>
-          <div className="hidden md:flex"></div>
+          {/* Résumé, in reach from anywhere on the page: a pill on wider
+              screens, a download icon where the links fill the bar. */}
+          <a
+            href="/Vishal-Sanwal-Resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Resume"
+            className="relative z-10 flex size-8 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[rgb(28,26,26)] text-sm font-semibold uppercase tracking-wider text-white transition-[transform,background-color] duration-200 hover:bg-black active:scale-[0.97] md:h-9 md:w-auto md:px-4"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+            </svg>
+            {/* Nohemi's capitals sit high in their line; this centres them on the icon. */}
+            <span className="hidden translate-y-[0.1em] md:inline">Resume</span>
+          </a>
           {/* <div className="block md:hidden relative z-10">
             <motion.div
               initial={{ opacity: 0, width: 0, height: 0 }}
@@ -142,8 +156,8 @@ export default function Nav() {
                         initial={{ opacity: 0, x: 30, y: 5 }}
                         key={i}
                         target="_blank"
-                        href="/Vishal_Resume.pdf"
-                        download={"Vishal_Resume.pdf"}
+                        href="/Vishal-Sanwal-Resume.pdf"
+                        download={"Vishal-Sanwal-Resume.pdf"}
                         className="stagger-item"
                         onClick={() => onDropToggle(false)}
                       >

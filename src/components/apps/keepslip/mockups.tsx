@@ -1,5 +1,5 @@
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
+import { AnimatePresence, motion, useAnimate, useReducedMotion } from "motion/react";
+import { useEffect, type ReactNode } from "react";
 import { cn } from "../../../utils";
 import { DEADLINES, EASE_OUT, SCAN_CAPTIONS, SCANNED_FIELDS } from "./data";
 import { useTicker } from "./hooks";
@@ -17,12 +17,15 @@ export function Phone({
   children,
   label,
   overlay,
+  screenClassName = "bg-white",
   className,
 }: {
   children: ReactNode;
   label: string;
   /** Drawn over the screen but under the Dynamic Island, e.g. notification banners. */
   overlay?: ReactNode;
+  /** The screen's background, for apps with a dark UI. */
+  screenClassName?: string;
   className?: string;
 }) {
   return (
@@ -38,7 +41,7 @@ export function Phone({
       <span aria-hidden className="absolute -left-[3px] top-[118px] h-[26px] w-[3px] rounded-l-[2px] bg-[#16171b]" />
       <span aria-hidden className="absolute -left-[3px] top-[162px] h-[46px] w-[3px] rounded-l-[2px] bg-[#16171b]" />
       <span aria-hidden className="absolute -right-[3px] top-[176px] h-[70px] w-[3px] rounded-r-[2px] bg-[#16171b]" />
-      <div aria-hidden className="relative h-[620px] overflow-hidden rounded-[41px] bg-white">
+      <div aria-hidden className={cn("relative h-[620px] overflow-hidden rounded-[41px]", screenClassName)}>
         <StatusBar />
         {children}
         {overlay}
@@ -215,6 +218,20 @@ const BEAM_H = 64;
 export function ScanVisual() {
   const { ref, tick } = useTicker<HTMLDivElement>(1800);
   const caption = SCAN_CAPTIONS[tick % SCAN_CAPTIONS.length];
+  const [beam, animate] = useAnimate<HTMLDivElement>();
+  const reduce = useReducedMotion();
+
+  // Started here rather than through `animate`, which an AnimatePresence
+  // with initial={false} above (the How it works panel) would skip on first render.
+  useEffect(() => {
+    if (reduce) return;
+    const sweep = animate(
+      beam.current,
+      { y: [-BEAM_H - 4, FRAME_H + 4] },
+      { duration: 2.1, ease: "easeInOut", repeat: Infinity },
+    );
+    return () => sweep.stop();
+  }, [animate, beam, reduce]);
 
   return (
     <div ref={ref} className="flex flex-col items-center">
@@ -228,16 +245,14 @@ export function ScanVisual() {
           style={{ height: FRAME_H }}
         >
           <Receipt />
-          <motion.div
+          <div
+            ref={beam}
             className="pointer-events-none absolute inset-x-0 top-0"
-            style={{ height: BEAM_H }}
-            initial={{ y: -BEAM_H - 4 }}
-            animate={{ y: [-BEAM_H - 4, FRAME_H + 4] }}
-            transition={{ duration: 2.1, ease: "easeInOut", repeat: Infinity }}
+            style={{ height: BEAM_H, transform: `translateY(${reduce ? FRAME_H / 2 - BEAM_H : -BEAM_H - 4}px)` }}
           >
             <div className="h-full bg-linear-to-b from-ks-brand/0 to-ks-brand/25" />
-            <div className="h-[2px] bg-ks-brand shadow-[0_0_12px_2px_rgba(43,111,243,0.6)]" />
-          </motion.div>
+            <div className="h-[2px] bg-ks-brand" />
+          </div>
         </div>
       </div>
       <div className="mt-5 text-[18px] font-semibold tracking-[-0.02em]">Reading your receipt</div>
@@ -356,7 +371,7 @@ export function CheckVisual() {
 /* ------------------------------------------------------- Step 3: reminding */
 
 const MILESTONES = [
-  { label: "30 days before", date: "21 Nov", state: "sent" },
+  { label: "30 days before", date: "Sent 21 Nov", state: "sent" },
   { label: "7 days before", date: "Today, 9:00 AM", state: "now" },
   { label: "1 day before", date: "20 Dec", state: "next" },
   { label: "On the day", date: "21 Dec", state: "next" },
@@ -364,7 +379,6 @@ const MILESTONES = [
 
 /** The reminder schedule for one warranty, with today's reminder arriving. */
 export function RemindVisual() {
-  const reduce = useReducedMotion();
   return (
     <div className="w-full max-w-[440px]">
       <motion.div
@@ -395,22 +409,20 @@ export function RemindVisual() {
           {MILESTONES.map((m) => (
             <li key={m.label} className="relative flex flex-col items-center px-1 text-center">
               <span className="relative grid size-[13px] place-items-center">
-                {m.state === "now" && !reduce ? (
-                  <motion.span
-                    aria-hidden
-                    className="absolute inset-0 rounded-full bg-ks-brand"
-                    animate={{ scale: [1, 2.4], opacity: [0.35, 0] }}
-                    transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
+                {m.state === "sent" ? (
+                  // Already sent: a filled dot with a tick, like a finished step.
+                  <span className="relative grid size-[15px] place-items-center rounded-full bg-ks-brand text-white ring-[3px] ring-white">
+                    <Icon name="check" size={10} stroke={3} />
+                  </span>
+                ) : (
+                  <span
+                    className={cn(
+                      "relative size-[13px] rounded-full",
+                      m.state === "now" && "bg-ks-brand ring-[3px] ring-white",
+                      m.state === "next" && "bg-white ring-[1.5px] ring-inset ring-ks-track",
+                    )}
                   />
-                ) : null}
-                <span
-                  className={cn(
-                    "relative size-[13px] rounded-full",
-                    m.state === "sent" && "bg-ks-brand/25",
-                    m.state === "now" && "bg-ks-brand ring-[3px] ring-white",
-                    m.state === "next" && "bg-white ring-[1.5px] ring-inset ring-ks-track",
-                  )}
-                />
+                )}
               </span>
               <span className={cn("mt-3 text-[11.5px] font-medium leading-tight", m.state === "next" && "text-ks-ink2")}>
                 {m.label}

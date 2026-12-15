@@ -11,6 +11,13 @@ import { APP_BY_SLUG } from "../../data/apps";
 
 const app = APP_BY_SLUG.KeepSlip;
 
+const ON_THIS_PAGE = [
+  { label: "How it works", href: "#how-it-works" },
+  { label: "Features", href: "#features" },
+  { label: "Privacy", href: "#privacy" },
+  { label: "Under the hood", href: "#built" },
+];
+
 /**
  * KeepSlip's landing page. It borrows the app's own design system: white
  * page, grey wells instead of shadows, one blue for action and state, amber
@@ -26,7 +33,12 @@ export default function KeepSlip() {
         <Privacy />
         <Built />
         <Closing app={app} />
-        <Footer app={app} />
+        <Footer
+          app={app}
+          tagline="Your receipts and warranties, kept safe and on time."
+          onThisPage={ON_THIS_PAGE}
+          wordmark={["#2B6FF3", "#7DA7F8", "#E6EEFE"]}
+        />
         <BottomBlur />
       </div>
     </MotionConfig>

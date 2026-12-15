@@ -17,10 +17,12 @@ export default function AppsLayout() {
   const app = APPS.find((a) => a.path.toLowerCase() === pathname.replace(/\/$/, "").toLowerCase()) ?? APPS[0];
 
   useEffect(() => {
+    const title = document.title;
     document.title = `${app.name} | Vishal Sanwal`;
     document.body.style.overflow = "auto";
     document.body.style.backgroundColor = app.theme.bg;
     return () => {
+      document.title = title;
       document.body.style.backgroundColor = "";
     };
   }, [app]);

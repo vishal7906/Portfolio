@@ -13,13 +13,20 @@ const EXTRAS = [
   "In-app reminder inbox",
 ];
 
+/** Each card's corner tint, in the colour the app uses for that job. */
+const TINTS = {
+  deadlines: "radial-gradient(70% 90% at 100% 0%, rgba(234,108,10,0.11), transparent 70%)",
+  reminders: "radial-gradient(90% 70% at 100% 0%, rgba(43,111,243,0.13), transparent 70%)",
+  claims: "radial-gradient(90% 70% at 100% 0%, rgba(22,163,74,0.10), transparent 70%)",
+  offline: "radial-gradient(90% 70% at 100% 0%, rgba(22,163,74,0.10), transparent 70%)",
+  export: "radial-gradient(60% 120% at 100% 0%, rgba(100,116,139,0.12), transparent 70%)",
+};
+
 export default function Features() {
   return (
     <section id="features" className="scroll-mt-24 py-16 md:py-24">
       <Container>
         <SectionHeading
-          index="02"
-          eyebrow="Features"
           title="The receipt drawer"
           muted="that remembers for you."
         />
@@ -27,6 +34,7 @@ export default function Features() {
         <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
           <Card
             className="md:col-span-2 lg:col-span-4"
+            tint={TINTS.deadlines}
             title="Every deadline, in order"
             body="Return windows and warranties share one timeline, nearest first, grouped by the month they end."
           >
@@ -35,6 +43,7 @@ export default function Features() {
 
           <Card
             className="md:col-span-2 lg:col-span-2"
+            tint={TINTS.reminders}
             title="Reminders on your schedule"
             body="Choose which reminders you get and the hour they arrive."
           >
@@ -43,6 +52,7 @@ export default function Features() {
 
           <Card
             className="lg:col-span-3"
+            tint={TINTS.claims}
             title="Claims, kept with the purchase"
             body="Log a repair, replacement, refund or service claim, and follow it from open to resolved."
           >
@@ -51,6 +61,7 @@ export default function Features() {
 
           <Card
             className="lg:col-span-3"
+            tint={TINTS.offline}
             title="Works without signal"
             body="Add or edit purchases offline. Changes wait on your phone and sync in order once you're back."
           >
@@ -60,6 +71,7 @@ export default function Features() {
           <Card
             className="md:col-span-2 lg:col-span-6"
             layout="row"
+            tint={TINTS.export}
             title="Take it all with you"
             body="Export every purchase as a PDF report with your claims included, or as a CSV for Excel, Numbers or Google Sheets."
           >
@@ -69,7 +81,7 @@ export default function Features() {
 
         <Reveal className="mt-10">
           <ul className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px] text-ks-ink2">
-            <li className="font-geist-mono text-[12px] uppercase tracking-[0.08em] text-ks-ink3">Also</li>
+            <li className="font-medium text-ks-ink">Also</li>
             {EXTRAS.map((e) => (
               <li key={e} className="flex items-center gap-3">
                 <span aria-hidden className="size-1 rounded-full bg-ks-track" />
@@ -89,12 +101,15 @@ function Card({
   children,
   className,
   layout = "column",
+  tint,
 }: {
   title: string;
   body: string;
   children: ReactNode;
   className?: string;
   layout?: "column" | "row";
+  /** A soft colour washed in from the top-right corner. */
+  tint: string;
 }) {
   const row = layout === "row";
   return (
@@ -105,7 +120,8 @@ function Card({
         className,
       )}
     >
-      <div className={cn("p-6 md:p-8", row ? "md:max-w-[420px] md:pr-0" : "pb-0 md:pb-0")}>
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: tint }} />
+      <div className={cn("relative p-6 md:p-8", row ? "md:max-w-[420px] md:pr-0" : "pb-0 md:pb-0")}>
         <h3 className="text-[19px] font-semibold tracking-[-0.02em]">{title}</h3>
         <p className="mt-2 max-w-[46ch] text-[15px] leading-relaxed text-ks-ink2">{body}</p>
       </div>
@@ -181,7 +197,7 @@ const MILESTONES = ["30 days before", "7 days before", "1 day before", "On the d
 
 function ReminderSettings() {
   const { ref, tick } = useTicker<HTMLDivElement>(2600);
-  // One switch flips now and then, as if someone were choosing.
+  // The last switch is tapped now and then, as if someone were choosing.
   const onTheDay = tick % 2 === 0;
 
   return (
@@ -189,12 +205,19 @@ function ReminderSettings() {
       <Panel className="px-5 pb-4 pt-3">
         <div className="divide-y divide-ks-line">
           {MILESTONES.map((m, i) => (
-            <div key={m} className="flex items-center justify-between gap-3 py-3">
+            // The row that flips shades for a moment, like a row under a finger.
+            <motion.div
+              key={i === 3 ? `${m}-${tick}` : m}
+              className="-mx-2 flex items-center justify-between gap-3 rounded-[10px] px-2 py-3"
+              initial={i === 3 && tick > 0 ? { backgroundColor: "rgba(236,236,239,1)" } : false}
+              animate={{ backgroundColor: "rgba(236,236,239,0)" }}
+              transition={{ duration: 0.7, ease: EASE_OUT }}
+            >
               <span className="text-[14px]">{m}</span>
               <Toggle on={i < 3 || onTheDay} />
-            </div>
+            </motion.div>
           ))}
-          <div className="flex items-center justify-between gap-3 py-3">
+          <div className="-mx-2 flex items-center justify-between gap-3 px-2 py-3">
             <span className="text-[14px]">Arrive at</span>
             <span className="flex items-center gap-1 text-[14px] text-ks-ink2">
               9:00 AM
@@ -307,7 +330,7 @@ function OfflineSync() {
                     initial={{ opacity: 0, scale: 0.6 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.6 }}
-                    transition={{ type: "spring", stiffness: 260, damping: 15, delay: synced ? 0.15 + i * 0.12 : 0 }}
+                    transition={{ duration: 0.3, ease: EASE_OUT, delay: synced ? 0.15 + i * 0.12 : 0 }}
                   >
                     <Icon name={synced ? "checkCircle" : "clock"} size={19} stroke={1.7} />
                   </motion.span>

@@ -77,43 +77,47 @@ export default function Hero({ app }: { app: AppData }) {
     // Runs up behind the floating header, so the header sits over the scene
     // rather than on a white strip above it.
     <section className="relative -mt-[var(--apps-header-h)] overflow-hidden pt-[var(--apps-header-h)]">
-      {HERO_BG ? (
-        // The light falls in from the top-right corner, behind the phone, and
-        // dissolves toward the copy and the next section: no edge anywhere,
-        // so it reads as light in the room, not a panel. On small screens,
-        // where the copy sits over it, it is also washed back.
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <img
-            src={HERO_BG}
-            alt=""
-            className="absolute inset-0 size-full object-cover object-right-top"
+      {/* Everything behind the copy and phone. On screens wider than the page's
+          1440px column it fades out at both sides, so it never ends in an edge. */}
+      <div aria-hidden className="hero-edge-fade pointer-events-none absolute inset-0">
+        {HERO_BG ? (
+          // The light falls in from the top-right corner, behind the phone, and
+          // dissolves toward the copy and the next section: no edge anywhere,
+          // so it reads as light in the room, not a panel. On small screens,
+          // where the copy sits over it, it is also washed back.
+          <div aria-hidden className="pointer-events-none absolute inset-0">
+            <img
+              src={HERO_BG}
+              alt=""
+              className="absolute inset-0 size-full object-cover object-right-top"
+              style={{
+                maskImage: "radial-gradient(ellipse 72% 95% at 88% 12%, #000 28%, rgba(0,0,0,0.55) 52%, transparent 80%)",
+                WebkitMaskImage:
+                  "radial-gradient(ellipse 72% 95% at 88% 12%, #000 28%, rgba(0,0,0,0.55) 52%, transparent 80%)",
+              }}
+            />
+            <div className="absolute inset-0 bg-white/55 lg:hidden" />
+          </div>
+        ) : (
+          // Without a photo, a faint dot grid gives the right side some texture.
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0"
             style={{
-              maskImage: "radial-gradient(ellipse 72% 95% at 88% 12%, #000 28%, rgba(0,0,0,0.55) 52%, transparent 80%)",
-              WebkitMaskImage:
-                "radial-gradient(ellipse 72% 95% at 88% 12%, #000 28%, rgba(0,0,0,0.55) 52%, transparent 80%)",
+              backgroundImage: "radial-gradient(rgba(26,29,38,0.13) 1px, transparent 1px)",
+              backgroundSize: "22px 22px",
+              maskImage: "radial-gradient(ellipse 60% 70% at 75% 35%, black 10%, transparent 70%)",
+              WebkitMaskImage: "radial-gradient(ellipse 60% 70% at 75% 35%, black 10%, transparent 70%)",
             }}
           />
-          <div className="absolute inset-0 bg-white/55 lg:hidden" />
-        </div>
-      ) : (
-        // Without a photo, a faint dot grid gives the right side some texture.
+        )}
+        {/* One soft wash of the brand blue behind the phone. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage: "radial-gradient(rgba(26,29,38,0.13) 1px, transparent 1px)",
-            backgroundSize: "22px 22px",
-            maskImage: "radial-gradient(ellipse 60% 70% at 75% 35%, black 10%, transparent 70%)",
-            WebkitMaskImage: "radial-gradient(ellipse 60% 70% at 75% 35%, black 10%, transparent 70%)",
-          }}
+          className="pointer-events-none absolute -right-40 -top-40 size-[720px] rounded-full"
+          style={{ background: "radial-gradient(closest-side, rgba(43,111,243,0.09), transparent)" }}
         />
-      )}
-      {/* One soft wash of the brand blue behind the phone. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-40 -top-40 size-[720px] rounded-full"
-        style={{ background: "radial-gradient(closest-side, rgba(43,111,243,0.09), transparent)" }}
-      />
+      </div>
 
       <Container className="relative grid items-center gap-16 pb-14 pt-12 md:pt-20 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-20 lg:pb-20">
         <div>
@@ -127,9 +131,7 @@ export default function Hero({ app }: { app: AppData }) {
             />
             <div className="leading-tight">
               <div className="text-[15px] font-semibold tracking-[-0.01em]">{app.name}</div>
-              <div className="font-geist-mono text-[11px] uppercase tracking-[0.08em] text-ks-ink2">
-                Receipts &amp; warranties · iOS &amp; Android
-              </div>
+              <div className="text-[13px] text-ks-ink2">Receipts and warranties, for iOS and Android</div>
             </div>
           </motion.div>
 
@@ -160,9 +162,6 @@ export default function Hero({ app }: { app: AppData }) {
                 See how it works
               </Button>
             </div>
-            <p className="mt-3 font-geist-mono text-[11px] uppercase tracking-[0.08em] text-ks-ink3">
-              Android APK · v1.0.0 · 174 MB
-            </p>
           </motion.div>
 
           <motion.ul

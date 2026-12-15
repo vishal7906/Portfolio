@@ -14,10 +14,10 @@ export default function Hero({ end }: { end: boolean }) {
               style={{
                 fontSize: "clamp(3rem, 11vw, 8.5rem)",
               }}
-              className="absolute pointer-events-none top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 mix-blend-color-burn font-bold"
+              className="absolute z-10 pointer-events-none top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 font-bold"
             >
               {/* text-[12vw] lg:text-[8vw] */}
-              <div className="text-[rgb(60,57,57)] [&>div]:leading-[90%]">
+              <div className="text-[rgb(40,37,37)] [&>div]:leading-[90%]">
                 <div
                   style={{
                     fontSize: "clamp(1.5rem, -1.6563rem + 8.5vw, 3.125rem)",
@@ -96,6 +96,26 @@ export default function Hero({ end }: { end: boolean }) {
                   </motion.div>
                 </div>
               </div>
+
+              {/* A solid fill (no blending with the shader) so it stays
+                  readable over every colour it passes through. */}
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: "easeOut", delay: 0.9 }}
+                className="pointer-events-auto mt-6 flex flex-wrap gap-3 text-sm font-semibold uppercase tracking-wider md:mt-10 md:text-base"
+              >
+                <a
+                  href="#projects"
+                  className="flex h-11 items-center gap-2 rounded-full bg-[rgb(28,26,26)] px-5 text-white shadow-[0_8px_24px_-10px_rgba(0,0,0,0.5)] transition-[transform,background-color] duration-200 hover:bg-black active:scale-[0.97] md:h-13 md:px-7"
+                >
+                  {/* Nohemi's capitals sit high in their line; this centres them on the arrow. */}
+                  <span className="translate-y-[0.1em]">See my work</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+              </motion.div>
             </div>
           ) : (
             <></>

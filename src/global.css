@@ -22,6 +22,26 @@
   --color-ks-ok: #15803d;
   --color-ks-ok-solid: #22a55a;
   --color-ks-ok-fill: #e6f6ec;
+
+  /* Oddlert: the app's own dark palette. Near-black greens, warm off-white
+     ink, and one mint for the best price, the target hit and the primary
+     action. Red is kept for LIVE; amber for a line that moved against you. */
+  --color-od-bg: #070a09;
+  --color-od-card: #0f1412;
+  --color-od-raised: #161c1a;
+  --color-od-line: #1e2623;
+  --color-od-track: #2c3632;
+  --color-od-ink: #f4f1ea;
+  --color-od-ink2: #9aa39f;
+  --color-od-ink3: #5f6a66;
+  --color-od-mint: #3ee08f;
+  --color-od-mint-ink: #04110a;
+  --color-od-live: #ff4d5e;
+  --color-od-amber: #ffb547;
+  --color-od-mint-fill: #0f2a1d;
+  --color-od-mint-line: #1b4a33;
+  --color-od-info: #5aa9ff;
+  --font-outfit: "Outfit", "Geist", system-ui, sans-serif;
 }
 
 @font-face {
@@ -245,6 +265,21 @@ body {
     animation: none;
     display: none;
   }
+}
+
+/* App heroes: the page is capped at 1440px, so on a wider screen a hero's
+   photo and glow would stop at the column's edge. Fade them out at both
+   sides instead, into the page colour beyond. */
+@media (min-width: 1441px) {
+  .hero-edge-fade {
+    mask-image: linear-gradient(to right, transparent, #000 160px, #000 calc(100% - 160px), transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 160px, #000 calc(100% - 160px), transparent);
+  }
+}
+
+/* Oddlert: headings in Outfit, as the app sets its display type. */
+.od-root :is(h1, h2, h3) {
+  font-family: var(--font-outfit);
 }
 
 /* Shared footer links on /apps/* pages */

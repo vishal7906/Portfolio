@@ -36,8 +36,6 @@ export default function Built() {
     <section id="built" className="scroll-mt-24 py-16 md:py-24">
       <Container>
         <SectionHeading
-          index="04"
-          eyebrow="Under the hood"
           title="How it's built."
           muted="Designed and engineered end to end."
           body="KeepSlip is a React Native app on Expo with a Supabase backend. This is the path a receipt takes, and the pieces around it."
@@ -45,7 +43,7 @@ export default function Built() {
 
         <div className="mt-14 grid gap-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <Reveal className="rounded-[24px] bg-ks-well p-6 ring-1 ring-inset ring-black/[0.03] md:p-8">
-            <p className="font-geist-mono text-[12px] uppercase tracking-[0.08em] text-ks-ink2">Receipt to purchase</p>
+            <h3 className="text-[16px] font-semibold tracking-[-0.015em]">From receipt to purchase</h3>
             <ol className="mt-6">
               <Stage n="1" title="Capture">
                 Camera, photo library or files. Images up to 10 MB. A PDF is attached without a scan.
@@ -72,11 +70,11 @@ export default function Built() {
           </Reveal>
 
           <Reveal delay={0.08} className="rounded-[24px] p-6 ring-1 ring-inset ring-ks-line md:p-8">
-            <p className="font-geist-mono text-[12px] uppercase tracking-[0.08em] text-ks-ink2">Stack</p>
+            <h3 className="text-[16px] font-semibold tracking-[-0.015em]">Stack</h3>
             <dl className="mt-4 divide-y divide-ks-line">
               {STACK.map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[96px_minmax(0,1fr)] gap-4 py-3">
-                  <dt className="font-geist-mono text-[12px] leading-[22px] text-ks-ink3">{k}</dt>
+                  <dt className="text-[14px] leading-[22px] text-ks-ink3">{k}</dt>
                   <dd className="text-[14.5px] leading-[22px]">{v}</dd>
                 </div>
               ))}
@@ -88,11 +86,11 @@ export default function Built() {
   );
 }
 
-function Stage({ n, title, last, children }: { n: string; title: string; last?: boolean; children: ReactNode }) {
+export function Stage({ n, title, last, children }: { n: string; title: string; last?: boolean; children: ReactNode }) {
   return (
     <li className="relative flex gap-4 pb-7 last:pb-0">
       {!last ? <span aria-hidden className="absolute bottom-0 left-[13px] top-[30px] w-px bg-ks-track" /> : null}
-      <span className="grid size-[27px] shrink-0 place-items-center rounded-full bg-white font-geist-mono text-[11px] text-ks-ink2 ring-1 ring-ks-line">
+      <span className="grid size-[27px] shrink-0 place-items-center rounded-full bg-white text-[12px] font-medium tabular-nums text-ks-ink2 ring-1 ring-ks-line">
         {n}
       </span>
       <div className="min-w-0 flex-1 pt-[3px]">
@@ -103,7 +101,7 @@ function Stage({ n, title, last, children }: { n: string; title: string; last?: 
   );
 }
 
-function Route({
+export function Route({
   tag,
   name,
   muted,

@@ -69,6 +69,47 @@ const PATHS = {
   sliders: <path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4" />,
   plus: <path d="M12 5v14M5 12h14" />,
   chevronRight: <path d="m9 6 6 6-6 6" />,
+  // Used by Oddlert's page.
+  star: <path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" />,
+  search: (
+    <>
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="m20 20-4.3-4.3" />
+    </>
+  ),
+  user: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" />
+    </>
+  ),
+  trendUp: <path d="m3 17 6-6 4 4 8-8M15 7h6v6" />,
+  swap: <path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7" />,
+  gap: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
+  target: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="12" r="1" />
+    </>
+  ),
+  flag: <path d="M5 21V4M5 4h11l-2 4 2 4H5" />,
+  person: (
+    <>
+      <circle cx="12" cy="5" r="2" />
+      <path d="M9 21v-6l-2-1 1.5-5h7L17 14l-2 1v6" />
+    </>
+  ),
+  phone: (
+    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+  ),
+  minus: <path d="M5 12h14" />,
+  info: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5M12 8h.01" />
+    </>
+  ),
   // Category glyphs, standing in for the app's category tiles.
   audio: (
     <path d="M4 18v-5a8 8 0 0 1 16 0v5M20 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM4 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H4z" />
@@ -145,17 +186,13 @@ export function Reveal({
   );
 }
 
-/** Section opener: a numbered mono label, then a two-tone heading. */
+/** Section opener: a two-tone heading, then an optional paragraph. */
 export function SectionHeading({
-  index,
-  eyebrow,
   title,
   muted,
   body,
   className,
 }: {
-  index: string;
-  eyebrow: string;
   title: string;
   muted?: string;
   body?: ReactNode;
@@ -163,12 +200,7 @@ export function SectionHeading({
 }) {
   return (
     <Reveal className={cn("max-w-[640px]", className)}>
-      <p className="flex items-center gap-3 font-geist-mono text-[12px] uppercase tracking-[0.08em] text-ks-ink2">
-        <span className="text-ks-brand">{index}</span>
-        <span className="h-px w-6 bg-ks-line" aria-hidden />
-        {eyebrow}
-      </p>
-      <h2 className="mt-5 text-balance text-[32px] font-semibold leading-[1.06] tracking-[-0.035em] text-ks-ink md:text-[44px]">
+      <h2 className="text-balance text-[32px] font-semibold leading-[1.06] tracking-[-0.035em] text-ks-ink md:text-[44px]">
         {title}
         {muted ? <span className="text-ks-ink3"> {muted}</span> : null}
       </h2>
@@ -317,7 +349,8 @@ const BLUR_LAYERS = [
   { blur: 10, mask: "linear-gradient(to bottom, transparent 80%, black 100%)", tint: true },
 ];
 
-export function BottomBlur() {
+/** `tint` is the page's background as "r,g,b", washed in at the very edge. */
+export function BottomBlur({ tint = "255,255,255" }: { tint?: string }) {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-x-0 bottom-0 z-40 h-20 md:h-28">
       {BLUR_LAYERS.map((l) => (
@@ -329,7 +362,7 @@ export function BottomBlur() {
             WebkitBackdropFilter: `blur(${l.blur}px)`,
             maskImage: l.mask,
             WebkitMaskImage: l.mask,
-            background: l.tint ? "linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.4))" : undefined,
+            background: l.tint ? `linear-gradient(to bottom, rgba(${tint},0), rgba(${tint},0.4))` : undefined,
           }}
         />
       ))}

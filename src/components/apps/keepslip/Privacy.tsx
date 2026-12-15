@@ -28,8 +28,6 @@ export default function Privacy() {
     <section id="privacy" className="scroll-mt-24 border-y border-ks-line bg-[#fafafb] py-16 md:py-24">
       <Container className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <SectionHeading
-          index="03"
-          eyebrow="Privacy"
           title="Your receipts are yours."
           muted="Nobody else can open them."
           body="A receipt says what you bought, where, and for how much. KeepSlip treats it that way, from the database up."
